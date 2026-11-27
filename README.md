@@ -1,67 +1,50 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# charaf-transport
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A website built for a client in the commercial vehicle / transport sector. It presents vehicles (trucks) for sale with an AJAX advanced search, plus services, blog, team, about and contact pages, and is managed through a Voyager admin panel.
 
-## About Laravel
+## Built on
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Laravel 8](https://laravel.com) application skeleton (MIT, © Taylor Otwell)
+- [Voyager](https://voyager.devdojo.com) admin package (`tcg/voyager`, MIT) for the `/admin` back office and content BREAD
+- The "Cmart" HTML car-dealer template for the front-end markup, CSS skins and JS (third-party; see `public/css/style.css`)
+- Bootstrap, jQuery, Leaflet, Slick, Font Awesome and other bundled front-end libraries in `public/`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The custom work is the Blade views, controllers, models, routes and localisation on top of these.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## What it contains
 
-## Learning Laravel
+- **Home page** (`resources/views/home/`): banner, featured trucks, latest offers, advantages, team and blog teasers, and an advanced search box
+- **Vehicle search** (`VehiclesController`): filters by manufacturer, model, location, year, condition, transmission and price range, paginated and returned as a rendered partial for AJAX loading; vehicle detail pages
+- **Services and blogs** (`ServicesController`, `BlogsController`): paginated listings with AJAX paging and detail pages
+- **Team page**, **about page**, **contact form** (stored in a `contacts` table) and **newsletter sign-up**
+- **Localisation**: a session-based locale switcher (`/locale/{locale}`) and `Localization` middleware, with language files for English, Arabic and German
+- **Admin**: Voyager routes under `/admin`; Voyager seeders are in `database/seeders/`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+PHP 7.3+/8, Laravel 8, Voyager 1.5, MySQL, Blade, jQuery, Laravel Mix. Laravel Sail Docker files are included in `docker/`.
 
-## Laravel Sponsors
+## Running locally
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# set DB_* values in .env, then:
+php artisan migrate
+php artisan db:seed --class=VoyagerDatabaseSeeder
+npm install && npm run dev
+php artisan serve
+```
 
-### Premium Partners
+Note: the migrations only cover Laravel's default tables. The content tables (`vehicles`, `services`, `blogs`, `teams`, etc.) were created through Voyager and are not included in the repository, so a database export is needed to run the site with data.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[CMS Max](https://www.cmsmax.com/)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-- **[Romega Software](https://romegasoftware.com)**
+## Structure
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# charf-transport
+```
+app/                  Eloquent models and HTTP controllers
+resources/views/      Blade templates (home, vehicles, services, blogs, team, contact)
+resources/lang/       en / ar / de translations
+routes/web.php        Site routes and Voyager admin routes
+public/               Template CSS/JS, fonts and images
+```
